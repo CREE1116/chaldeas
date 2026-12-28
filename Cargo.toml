@@ -1,0 +1,23 @@
+[package]
+name = "chaldeas"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde_json = { version = "1", features = ["raw_value", "float_roundtrip"] }
+
+[profile.release]
+debug = 1
+lto = "fat"
+codegen-units = 1
+
+[profile.dev]
+opt-level = 1
+
+# Builds the same inside another project.
+[workspace]
